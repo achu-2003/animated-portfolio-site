@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Achuthan E — Portfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <!-- Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">AE<span class="dot">.</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-greeting reveal">👋 Hello, I'm</p>
+      <h1 class="hero-name reveal">Achuthan<span class="accent"> E</span></h1>
+      <div class="hero-role reveal">
+        <span class="role-prefix">I'm a </span>
+        <span class="typed-text" id="typed"></span><span class="cursor-blink">|</span>
+      </div>
+      <p class="hero-summary reveal">
+        Detail-oriented Python / Django Developer with hands-on experience building scalable backend systems, REST APIs, and full-stack applications.
+      </p>
+      <div class="hero-btns reveal">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Hire Me</a>
+      </div>
+      <div class="hero-socials reveal">
+        <a href="https://www.linkedin.com/in/achuthan-e-2a30672a5/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/achu-2003" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="mailto:eachudhan2003@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <span>AE</span>
+        </div>
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
+        <div class="floating-badge b1"><i class="fab fa-python"></i> Python</div>
+        <div class="floating-badge b2"><i class="fab fa-django" style="font-family:monospace;font-style:normal">Dj</i> Django</div>
+        <div class="floating-badge b3"><i class="fas fa-database"></i> SQL</div>
+        <div class="floating-badge b4"><i class="fab fa-docker"></i> Docker</div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title reveal">About <span class="accent">Me</span></h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm a <strong>Python / Django Developer</strong> passionate about building clean, efficient backend systems. I enjoy solving complex problems and turning ideas into real-world applications.</p>
+          <p>Currently working at <strong>Cloudstier Solutions</strong>, where I'm building a full-stack wellness booking platform with role-based auth, scheduling engines, and multi-language support.</p>
+          <div class="about-stats">
+            <div class="stat"><span class="stat-num" data-target="5">0</span><span>+</span><p>Months Exp.</p></div>
+            <div class="stat"><span class="stat-num" data-target="2">0</span><span>+</span><p>Projects</p></div>
+            <div class="stat"><span class="stat-num" data-target="30">0</span><span>+</span><p>DB Tables</p></div>
+          </div>
+        </div>
+        <div class="about-info reveal">
+          <div class="info-card">
+            <div class="info-row"><i class="fas fa-graduation-cap"></i><div><strong>B.E Computer Science</strong><span>P.S.V College of Engineering & Technology, 2020–2024</span></div></div>
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><div><strong>Location</strong><span>Tirupattur, Tamil Nadu</span></div></div>
+            <div class="info-row"><i class="fas fa-briefcase"></i><div><strong>Status</strong><span>Open to Opportunities</span></div></div>
+            <div class="info-row"><i class="fas fa-phone"></i><div><strong>Phone</strong><span>+91 9042147220</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section section-dark" id="skills">
+    <div class="container">
+      <h2 class="section-title reveal">Technical <span class="accent">Skills</span></h2>
+      <div class="skills-grid">
+
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-code"></i> Backend</h3>
+          <div class="skill-tags">
+            <span>Python (OOP)</span><span>Django</span><span>Django REST Framework</span>
+            <span>RESTful APIs</span><span>CRUD</span><span>Auth & Authorization</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-database"></i> Database</h3>
+          <div class="skill-tags">
+            <span>MySQL</span><span>PostgreSQL</span><span>SQLite</span>
+            <span>DDL / DML</span><span>Joins</span><span>Indexing</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
+          <div class="skill-tags">
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+            <span>Bootstrap</span><span>Responsive Design</span><span>DOM</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-tools"></i> Tools & Deployment</h3>
+          <div class="skill-tags">
+            <span>Git</span><span>GitHub</span><span>Docker</span>
+            <span>Postman</span><span>VS Code</span><span>PythonAnywhere</span><span>AWS EC2</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="proficiency reveal">
+        <h3>Proficiency</h3>
+        <div class="bars">
+          <div class="bar-item"><span>Python / Django</span><div class="bar-track"><div class="bar-fill" data-w="88"></div></div><span>88%</span></div>
+          <div class="bar-item"><span>REST API Dev</span><div class="bar-track"><div class="bar-fill" data-w="85"></div></div><span>85%</span></div>
+          <div class="bar-item"><span>PostgreSQL / MySQL</span><div class="bar-track"><div class="bar-fill" data-w="80"></div></div><span>80%</span></div>
+          <div class="bar-item"><span>HTML / CSS / JS</span><div class="bar-track"><div class="bar-fill" data-w="75"></div></div><span>75%</span></div>
+          <div class="bar-item"><span>Docker / Git</span><div class="bar-track"><div class="bar-fill" data-w="70"></div></div><span>70%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="section" id="experience">
+    <div class="container">
+      <h2 class="section-title reveal">Experience & <span class="accent">Education</span></h2>
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-badge work">Work</span>
+            <h3>Full-Stack Developer</h3>
+            <p class="tl-company"><i class="fas fa-building"></i> Cloudstier Solutions, Tirupathur</p>
+            <p class="tl-date"><i class="fas fa-calendar"></i> Jan 2025 – Present</p>
+            <ul>
+              <li>Designed & developed a full-stack wellness booking platform</li>
+              <li>Built role-based auth (Admin, Provider, User)</li>
+              <li>Designed scalable PostgreSQL DB with 30+ tables</li>
+              <li>Appointment scheduling engine with conflict detection & timezone handling</li>
+              <li>Integrated push notifications & automated email workflows</li>
+              <li>Multi-language support (English & French)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-badge intern">Internship</span>
+            <h3>Python Intern</h3>
+            <p class="tl-company"><i class="fas fa-building"></i> SIIT, Ambur</p>
+            <p class="tl-date"><i class="fas fa-calendar"></i> 2023</p>
+            <ul>
+              <li>Hands-on Python programming experience</li>
+              <li>Core concepts, OOP, and practical applications</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-badge course">Course</span>
+            <h3>Python Full Stack Development</h3>
+            <p class="tl-company"><i class="fas fa-school"></i> QSpiders, Bangalore</p>
+            <p class="tl-date"><i class="fas fa-calendar"></i> Jul 2024 – Jan 2025</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-badge edu">Education</span>
+            <h3>B.E — Computer Science & Engineering</h3>
+            <p class="tl-company"><i class="fas fa-university"></i> P.S.V College of Engineering & Technology</p>
+            <p class="tl-date"><i class="fas fa-calendar"></i> 2020 – 2024 | Krishnagiri</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section section-dark" id="projects">
+    <div class="container">
+      <h2 class="section-title reveal">Featured <span class="accent">Projects</span></h2>
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <div class="project-header">
+            <div class="project-icon"><i class="fas fa-spa"></i></div>
+            <div class="project-links">
+              <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3>WandaRelax <span class="accent">(Nurture Wellness)</span></h3>
+          <p>Wellness service management platform with real-time appointment booking, multi-language support, and role-based dashboards.</p>
+          <div class="project-tech">
+            <span>React Native</span><span>React.js</span><span>Node.js</span>
+            <span>PostgreSQL</span><span>Firebase</span><span>AWS S3</span>
+          </div>
+          <ul class="project-features">
+            <li>Cross-platform mobile app with real-time booking</li>
+            <li>Google Maps integration for provider discovery</li>
+            <li>Review & rating system</li>
+            <li>Automated rescheduling workflows</li>
+          </ul>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-header">
+            <div class="project-icon"><i class="fas fa-film"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/achu-2003" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3>Movie Review <span class="accent">Platform</span></h3>
+          <p>Full-stack movie review application where users can browse, review, and rate movies with a clean, user-friendly interface.</p>
+          <div class="project-tech">
+            <span>Django</span><span>Python</span><span>HTML/CSS</span>
+            <span>Bootstrap</span><span>JavaScript</span><span>PostgreSQL</span>
+          </div>
+          <ul class="project-features">
+            <li>User registration, login & profile management</li>
+            <li>Submit & manage movie reviews</li>
+            <li>Django built-in authentication system</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">Get In <span class="accent">Touch</span></h2>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p>I'm currently open to new opportunities. Whether you have a project in mind or just want to say hi — my inbox is always open!</p>
+          <div class="contact-items">
+            <a href="mailto:eachudhan2003@gmail.com" class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>eachudhan2003@gmail.com</span>
+            </a>
+            <a href="tel:+919042147220" class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+91 9042147220</span>
+            </a>
+            <a href="https://www.linkedin.com/in/achuthan-e-2a30672a5/" target="_blank" class="contact-item">
+              <i class="fab fa-linkedin"></i>
+              <span>linkedin.com/in/achuthan-e</span>
+            </a>
+            <a href="https://github.com/achu-2003" target="_blank" class="contact-item">
+              <i class="fab fa-github"></i>
+              <span>github.com/achu-2003</span>
+            </a>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required/>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email" required/>
+          </div>
+          <div class="form-group">
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Designed & Built by <span class="accent">Achuthan E</span> · 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
