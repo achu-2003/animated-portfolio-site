@@ -28,9 +28,11 @@
   <!-- NAV -->
   <nav id="nav">
     <a href="#home" class="nav-logo" data-magnetic>AE<span>.</span></a>
-    <button class="menu-btn" id="menuBtn" data-magnetic>
-      <span></span><span></span>
-    </button>
+    <div class="nav-right">
+      <button class="menu-btn" id="menuBtn" data-magnetic>
+        <span></span><span></span>
+      </button>
+    </div>
   </nav>
 
   <!-- Full Screen Menu -->
@@ -76,6 +78,10 @@
           <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
         <a href="#contact" class="btn-outline-mag" data-magnetic>Let's Talk</a>
+        <a href="{% static 'img/Achuthan_E.pdf' %}" download="Achuthan_E_Resume.pdf" class="btn-resume reveal-up" data-magnetic>
+          <svg viewBox="0 0 24 24"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+          <span>Download CV</span>
+        </a>
       </div>
     </div>
     <div class="hero-img-wrap reveal-right">
@@ -214,7 +220,14 @@
     <div class="projects-scroll-wrap">
       <div class="projects-track" id="projectsTrack">
 
-        <div class="project-card" data-color="#0f1923">
+        <div class="project-card" data-color="#0f1923"
+          data-num="01"
+          data-title="WandaRelax"
+          data-img="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80"
+          data-desc="Nurture Wellness — a full-stack wellness booking platform for mobile and web users with real-time scheduling, role-based dashboards, and multi-language support."
+          data-tags="React Native,React.js,Node.js,Express,PostgreSQL,Firebase,AWS S3"
+          data-features="Cross-platform mobile app with real-time appointment booking|Role-based auth — Admin, Provider, User|PostgreSQL schema with 30+ tables|Scheduling engine with conflict detection & timezone handling|Push notifications & automated email workflows|Multi-language support (EN/FR)|Google Maps integration for provider discovery"
+          data-link="https://github.com/achu-2003">
           <div class="project-card-inner">
             <div class="project-num">01</div>
             <div class="project-img">
@@ -233,13 +246,20 @@
           </div>
         </div>
 
-        <div class="project-card" data-color="#0d1f0f">
+        <div class="project-card" data-color="#0d1f0f"
+          data-num="02"
+          data-title="Movie Review Platform"
+          data-img="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700&q=80"
+          data-desc="Full-stack Django application for browsing, reviewing, and rating movies with user authentication and profile management."
+          data-tags="Django,Python,PostgreSQL,Bootstrap,JavaScript,HTML5,CSS3"
+          data-features="User registration, login/logout & profile management|Browse and search movies by genre|Authenticated users can submit & manage reviews|Star rating system for movies|Django built-in authentication system|Responsive design with Bootstrap"
+          data-link="https://github.com/achu-2003">
           <div class="project-card-inner">
             <div class="project-num">02</div>
             <div class="project-img">
               <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700&q=80" alt="Movie Review" class="project-real-img"/>
               <div class="project-overlay">
-                <a href="https://github.com/achu-2003" target="_blank" class="project-live" data-magnetic>View Project</a>
+                <a href="#" class="project-live" data-magnetic>View Project</a>
               </div>
             </div>
             <div class="project-info">
@@ -252,7 +272,14 @@
           </div>
         </div>
 
-        <div class="project-card" data-color="#1a0f1f">
+        <div class="project-card" data-color="#1a0f1f"
+          data-num="03"
+          data-title="REST API Backend"
+          data-img="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=700&q=80"
+          data-desc="Scalable Django REST Framework API with JWT authentication, role-based access control, and PostgreSQL database with 30+ tables."
+          data-tags="Django,DRF,JWT,PostgreSQL,Python,Postman,Docker"
+          data-features="JWT-based authentication & token refresh|Role-based access control (Admin, User)|30+ PostgreSQL tables with optimized schema|CRUD endpoints for all resources|API documentation with Postman|Pagination, filtering & search|Dockerized for easy deployment"
+          data-link="https://github.com/achu-2003">
           <div class="project-card-inner">
             <div class="project-num">03</div>
             <div class="project-img">
@@ -421,6 +448,33 @@
     </button>
   </div>
 
+  <!-- ===== PROJECT MODAL ===== -->
+  <div class="proj-modal-overlay" id="projModalOverlay">
+    <div class="proj-modal" id="projModal">
+      <button class="proj-modal-close" id="projModalClose">✕</button>
+      <div class="proj-modal-img">
+        <img id="projModalImg" src="" alt=""/>
+      </div>
+      <div class="proj-modal-body">
+        <span class="proj-modal-num" id="projModalNum"></span>
+        <h2 class="proj-modal-title" id="projModalTitle"></h2>
+        <p class="proj-modal-desc" id="projModalDesc"></p>
+        <div class="proj-modal-section">
+          <h4>Tech Stack</h4>
+          <div class="proj-modal-tags" id="projModalTags"></div>
+        </div>
+        <div class="proj-modal-section">
+          <h4>Key Features</h4>
+          <ul class="proj-modal-features" id="projModalFeatures"></ul>
+        </div>
+        <a class="proj-modal-btn" id="projModalLink" href="#" target="_blank" data-magnetic>
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="#000" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
@@ -433,7 +487,6 @@
   <!-- GSAP CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js"></script>
   <script src="{% static 'js/script.js' %}"></script>
 </body>
 </html>

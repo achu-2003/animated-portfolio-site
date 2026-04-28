@@ -1,7 +1,8 @@
 from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from app.models import ChatMessage
+from django.core.mail import send_mail
+from app.models import ChatMessage, ContactMessage
 import json
 import re
 
@@ -16,6 +17,16 @@ def contact(request):
             email   = data.get('email', '').strip()
             message = data.get('message', '').strip()
             if name and email and message:
+                # Save to database
+                ContactMessage.objects.create(name=name, email=email, message=message)
+                # Send email notification
+                send_mail(
+                    subject=f'Portfolio Contact: {name}',
+                    message=f'Name: {name}\nEmail: {email}\n\nMessage:\n{message}',
+                    from_email=None,
+                    recipient_list=['eachudhan2003@gmail.com'],
+                    fail_silently=True,
+                )
                 return JsonResponse({'status': 'ok', 'message': 'Message received!'})
             return JsonResponse({'status': 'error', 'message': 'All fields required.'}, status=400)
         except Exception:

@@ -205,13 +205,11 @@ function initAnimations() {
 window.addEventListener('scroll', () => {
   const nav = document.getElementById('nav');
   if (window.scrollY > 80) {
-    nav.style.mixBlendMode = 'normal';
-    nav.style.background   = 'rgba(10,10,10,0.9)';
+        nav.style.background   = 'rgba(10,10,10,0.9)';
     nav.style.backdropFilter = 'blur(20px)';
     nav.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
   } else {
-    nav.style.mixBlendMode = 'difference';
-    nav.style.background   = 'transparent';
+        nav.style.background   = 'transparent';
     nav.style.backdropFilter = 'none';
     nav.style.borderBottom = 'none';
   }
@@ -400,4 +398,81 @@ async function sendMessage(text) {
 chatSend.addEventListener('click', () => sendMessage());
 chatInput.addEventListener('keydown', e => {
   if (e.key === 'Enter') sendMessage();
+});
+
+// ===== PROJECT MODAL =====
+const projOverlay  = document.getElementById('projModalOverlay');
+const projModal    = document.getElementById('projModal');
+const projClose    = document.getElementById('projModalClose');
+
+function openProjectModal(card) {
+  document.getElementById('projModalNum').textContent      = card.dataset.num;
+  document.getElementById('projModalTitle').textContent    = card.dataset.title;
+  document.getElementById('projModalDesc').textContent     = card.dataset.desc;
+  document.getElementById('projModalImg').src              = card.dataset.img;
+  document.getElementById('projModalImg').alt              = card.dataset.title;
+  document.getElementById('projModalLink').href            = card.dataset.link;
+
+  // tags
+  const tagsEl = document.getElementById('projModalTags');
+  tagsEl.innerHTML = '';
+  card.dataset.tags.split(',').forEach(t => {
+    const span = document.createElement('span');
+    span.textContent = t.trim();
+    tagsEl.appendChild(span);
+  });
+
+  // features
+  const featEl = document.getElementById('projModalFeatures');
+  featEl.innerHTML = '';
+  card.dataset.features.split('|').forEach(f => {
+    const li = document.createElement('li');
+    li.textContent = f.trim();
+    featEl.appendChild(li);
+  });
+
+  projOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal() {
+  projOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Click "View Project" on any card
+document.querySelectorAll('.project-card .project-live').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    const card = btn.closest('.project-card');
+    openProjectModal(card);
+  });
+});
+
+projClose.addEventListener('click', closeProjectModal);
+projOverlay.addEventListener('click', e => {
+  if (e.target === projOverlay) closeProjectModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeProjectModal();
+});
+
+// ===== THEME TOGGLE =====
+const themeToggle = document.getElementById('themeToggle');
+const iconMoon    = themeToggle.querySelector('.icon-moon');
+const iconSun     = themeToggle.querySelector('.icon-sun');
+let isDark = localStorage.getItem('theme') === 'light' ? false : true;
+
+function setTheme(dark) {
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  iconMoon.style.display = dark ? 'block' : 'none';
+  iconSun.style.display  = dark ? 'none'  : 'block';
+  localStorage.setItem('theme', dark ? 'dark' : 'light');
+}
+setTheme(isDark);
+
+themeToggle.addEventListener('click', () => {
+  isDark = !isDark;
+  setTheme(isDark);
+  gsap.fromTo(themeToggle, { rotate: 0 }, { rotate: 360, duration: 0.5, ease: 'power2.out' });
 });
