@@ -11,14 +11,9 @@ SECRET_KEY = os.environ.get(
     'django-insecure-lig9fs)$0)*-4_qn&cgpq5!y)ekji(&ifisggzkrb75)a=-ho%',
 )
 
-DEBUG = os.environ.get('DEBUG', 'False').lower() in ('true', '1', 'yes')
+DEBUG = True
 
-ALLOWED_HOSTS = [
-    h.strip() for h in os.environ.get(
-        'ALLOWED_HOSTS',
-        'localhost,127.0.0.1,.onrender.com,.pythonanywhere.com',
-    ).split(',') if h.strip()
-]
+ALLOWED_HOSTS = ['16.176.176.33', 'localhost', '127.0.0.1']
 
 CSRF_TRUSTED_ORIGINS = [
     o.strip() for o in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()

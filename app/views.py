@@ -5,6 +5,9 @@ from django.core.mail import send_mail
 from app.models import ChatMessage, ContactMessage
 import json
 import re
+import logging
+
+logger = logging.getLogger(__name__)
 
 def home(request):
     return render(request, 'index.html')
@@ -19,14 +22,18 @@ def contact(request):
             if name and email and message:
                 # Save to database
                 ContactMessage.objects.create(name=name, email=email, message=message)
-                # Send email notification
-                send_mail(
-                    subject=f'Portfolio Contact: {name}',
-                    message=f'Name: {name}\nEmail: {email}\n\nMessage:\n{message}',
-                    from_email=None,
-                    recipient_list=['eachudhan2003@gmail.com'],
-                    fail_silently=True,
-                )
+                # Send email notification. Don't let an email failure break the
+                # form for the visitor — log it instead so it can be debugged.
+                try:
+                    send_mail(
+                        subject=f'Portfolio Contact: {name}',
+                        message=f'Name: {name}\nEmail: {email}\n\nMessage:\n{message}',
+                        from_email=None,
+                        recipient_list=['eachudhan2003@gmail.com'],
+                        fail_silently=False,
+                    )
+                except Exception:
+                    logger.exception('Failed to send contact notification email')
                 return JsonResponse({'status': 'ok', 'message': 'Message received!'})
             return JsonResponse({'status': 'error', 'message': 'All fields required.'}, status=400)
         except Exception:
