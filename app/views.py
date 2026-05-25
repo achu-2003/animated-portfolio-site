@@ -2,15 +2,24 @@ from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.core.mail import send_mail
+from django.conf import settings
 from app.models import ChatMessage, ContactMessage
 import json
 import re
+import os
 import logging
 
 logger = logging.getLogger(__name__)
 
 def home(request):
-    return render(request, 'index.html')
+    # Cache-busting version for the hero photo: derived from the file's last
+    # modified time, so browsers/phones automatically refetch when it changes.
+    try:
+        photo_path = os.path.join(settings.BASE_DIR, 'static', 'img', 'achu.jpg')
+        photo_version = int(os.path.getmtime(photo_path))
+    except OSError:
+        photo_version = 0
+    return render(request, 'index.html', {'photo_version': photo_version})
 
 def contact(request):
     if request.method == 'POST':
